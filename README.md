@@ -1,62 +1,34 @@
-> **[Live Demo](https://mgnumx.github.io/retail-kpi-dashboard/dashboard.html)** - Open the interactive dashboard directly in your browser.
-
 # Retail KPI Dashboard
 
-> Data & Insights by Emilio Morillo
+Python pipeline that generates 5,000 synthetic retail orders, computes sales and margin KPIs with Pandas, and compiles a standalone interactive Plotly dashboard (`dashboard.html`) with no backend server.
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-View_Online-blue?style=for-the-badge)](https://MgnumX.github.io/retail-kpi-dashboard/)
-[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![Plotly](https://img.shields.io/badge/Plotly-Interactive-3F4F75?style=for-the-badge&logo=plotly&logoColor=white)](https://plotly.com)
+[![Tests](https://github.com/MgnumX/retail-kpi-dashboard/actions/workflows/tests.yml/badge.svg)](https://github.com/MgnumX/retail-kpi-dashboard/actions/workflows/tests.yml)
 
-![Dashboard Preview](preview.png)
+**Live demo:** [mgnumx.github.io/retail-kpi-dashboard](https://mgnumx.github.io/retail-kpi-dashboard/) · **Case study:** [mgnumx.github.io/work/retail-kpi-dashboard](https://mgnumx.github.io/work/retail-kpi-dashboard/)
 
-<details>
-<summary>First chart - close-up</summary>
+![Retail KPI Dashboard preview showing synthetic sales KPIs and monthly trend charts](preview.png)
 
-![Chart Preview](preview_chart1.png)
+## Status & data notice
 
-</details>
+Public portfolio demo deployed via GitHub Actions on GitHub Pages. All numbers in `ventas.csv` and the live dashboard are **synthetic** (generated with fixed seeds in `generar_datos.py`) and do not represent real client results.
 
----
+## Run locally & test
 
-## 🇺🇸 English
+Requires Python 3.11+:
 
-Python pipeline that generates a synthetic retail dataset and renders an interactive HTML dashboard with KPIs and charts. No server needed - open `dashboard.html` directly in any browser.
+```bash
+pip install -r requirements.txt
+python generar_datos.py
+python generar_dashboard.py
+```
 
-### Key Insights
-- **Sales Trends**: Identification of peak sales periods and seasonal fluctuations.
-- **Product Performance**: Top-performing categories and products by revenue.
-- **Customer Segmentation**: Analysis of customer behavior and demographics (synthetic).
+Open `dashboard.html` in any browser. To run the pipeline tests:
 
-### Tech Stack
-- **Python**: Data generation and processing.
-- **Pandas**: Data manipulation.
-- **Plotly**: Interactive visualizations.
+```bash
+pip install pytest
+pytest -v
+```
 
-### How to use
-1. Clone the repository.
-2. Run `generar_datos.py` to create the CSV.
-3. Run `generar_dashboard.py` to generate the HTML.
-4. Open `dashboard.html` in your browser.
+## License
 
----
-
-## 🇪🇸 Español
-
-Pipeline de Python que genera un conjunto de datos minoristas sintéticos y crea un dashboard HTML interactivo con KPIs y gráficos. Sin necesidad de servidor: abre `dashboard.html` directamente en cualquier navegador.
-
-### Hallazgos Clave
-- **Tendencias de Ventas**: Identificación de periodos pico y fluctuaciones estacionales.
-- **Rendimiento de Productos**: Categorías y productos con mayores ingresos.
-- **Segmentación de Clientes**: Análisis sintético de comportamiento.
-
-### Tecnologías
-- **Python**: Generación y procesamiento de datos.
-- **Pandas**: Manipulación de datos.
-- **Plotly**: Visualizaciones interactivas.
-
-### Cómo usar
-1. Clona el repositorio.
-2. Ejecuta `generar_datos.py` para crear el CSV.
-3. Ejecuta `generar_dashboard.py` para generar el HTML.
-4. Abre `dashboard.html` en tu navegador.
+MIT — see [LICENSE](LICENSE).

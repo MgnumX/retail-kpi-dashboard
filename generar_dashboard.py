@@ -3,6 +3,20 @@ import plotly.express as px
 import plotly.graph_objects as go
 import os
 
+def compute_kpis(df: pd.DataFrame) -> dict:
+    """Compute core revenue, profit, margin, and order-count KPIs."""
+    total_ventas = float(df['Venta_Total'].sum())
+    total_beneficio = float(df['Beneficio'].sum())
+    margen_promedio = (total_beneficio / total_ventas) * 100 if total_ventas else 0.0
+    total_ordenes = int(len(df))
+    return {
+        "total_ventas": total_ventas,
+        "total_beneficio": total_beneficio,
+        "margen_promedio": margen_promedio,
+        "total_ordenes": total_ordenes,
+    }
+
+
 def crear_dashboard():
     try:
         df = pd.read_csv('ventas.csv')
@@ -15,10 +29,11 @@ def crear_dashboard():
     df['Mes'] = df['Fecha'].dt.to_period('M').astype(str)
     
     # KPIs
-    total_ventas = df['Venta_Total'].sum()
-    total_beneficio = df['Beneficio'].sum()
-    margen_promedio = (total_beneficio / total_ventas) * 100
-    total_ordenes = len(df)
+    kpis = compute_kpis(df)
+    total_ventas = kpis["total_ventas"]
+    total_beneficio = kpis["total_beneficio"]
+    margen_promedio = kpis["margen_promedio"]
+    total_ordenes = kpis["total_ordenes"]
     
     kpis_html = f"""
     <div class="kpi-container">
