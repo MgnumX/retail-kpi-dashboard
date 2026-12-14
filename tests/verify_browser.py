@@ -10,7 +10,7 @@ from pathlib import Path
 import tempfile
 import threading
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 from retail_kpi.cli import main as cli_main
 
@@ -82,10 +82,10 @@ def verify(screenshots_dir: Path | None = None) -> None:
                     encoding="utf-8",
                 )
                 page.set_input_files("#csvUploadInput", str(custom_csv))
-                assert page.locator("#kpiOrders").inner_text().strip() == "2"
-                assert page.locator("#kpiRevenue").inner_text().strip() == "$2,500.00"
-                assert page.locator("#kpiMom").inner_text().strip() == "+50.0%"
-                assert page.locator("#datasetBadge").inner_text().strip() == "CUSTOM DATASET"
+                expect(page.locator("#kpiOrders")).to_have_text("2")
+                expect(page.locator("#kpiRevenue")).to_have_text("$2,500.00")
+                expect(page.locator("#kpiMom")).to_have_text("+50.0%")
+                expect(page.locator("#datasetBadge")).to_have_text("CUSTOM DATASET")
                 assert external_reqs == []
 
                 browser.close()
