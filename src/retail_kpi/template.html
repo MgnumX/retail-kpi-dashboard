@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>__PAGE_TITLE__</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --green: #047857;
+      --green-soft: rgba(4, 120, 87, 0.12);
+      --amber: #b45309;
+      --amber-soft: rgba(180, 83, 9, 0.12);
+      --red: #b91c1c;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius: 12px;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --red: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    .container { max-width: 1360px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .title-group h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+    .title-meta { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.35rem; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      text-transform: uppercase;
+    }
+    .badge-synth { background: var(--amber-soft); color: var(--amber); border: 1px solid currentColor; }
+    .badge-custom { background: var(--green-soft); color: var(--green); border: 1px solid currentColor; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); }
+    .actions { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    html[data-theme="dark"] .btn-primary { color: #0f172a; }
+    .filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+      box-shadow: var(--shadow);
+    }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .field select {
+      width: 100%;
+      padding: 0.42rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+    .filter-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .filter-count { font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .kpi-value { font-size: 1.6rem; font-weight: 700; margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.2rem; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (max-width: 920px) { .charts-grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
+    }
+    .card-head h2 { font-size: 1rem; font-weight: 700; }
+    .card-note { font-size: 0.78rem; color: var(--muted); }
+    .svg-wrap { width: 100%; overflow: hidden; }
+    .svg-wrap svg { width: 100%; height: auto; display: block; }
+    .bar-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .bar-row-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 0.2rem; gap: 0.5rem; }
+    .bar-track { height: 8px; border-radius: 9999px; background: var(--bg); overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 9999px; background: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .audit-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .tooltip {
+      position: fixed;
+      pointer-events: none;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.35rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.1s ease;
+    }
+    @media print {
+      .actions, .filter-bar { display: none !important; }
+      body { padding: 0; background: #ffffff; color: #000000; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-group">
+        <h1 id="pageTitle">Retail KPI Dashboard</h1>
+        <div class="title-meta">
+          <span id="datasetBadge" class="badge badge-synth">SYNTHETIC DEMO</span>
+          <span id="datasetSubtitle" class="subtitle">Zero-server BI engine</span>
+        </div>
+      </div>
+      <div class="actions">
+        <label class="btn btn-primary" style="cursor:pointer;">
+          Upload CSV (Local)
+          <input type="file" id="csvUploadInput" accept=".csv,text/csv" style="display:none;">
+        </label>
+        <button type="button" class="btn" id="btnExportCsv">Export CSV</button>
+        <button type="button" class="btn" id="btnPrint">Print / PDF</button>
+        <button type="button" class="btn" id="btnTheme">Dark Mode</button>
+      </div>
+    </header>
+
+    <section class="filter-bar" aria-label="Dashboard filters">
+      <div class="field">
+        <label for="filterStart">From Month</label>
+        <select id="filterStart"></select>
+      </div>
+      <div class="field">
+        <label for="filterEnd">To Month</label>
+        <select id="filterEnd"></select>
+      </div>
+      <div class="field">
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory"></select>
+      </div>
+      <div class="field">
+        <label for="filterRegion">Region</label>
+        <select id="filterRegion"></select>
+      </div>
+      <div class="field">
+        <label for="filterPayment">Payment</label>
+        <select id="filterPayment"></select>
+      </div>
+      <div class="filter-meta">
+        <span class="filter-count" id="filterCount">0 orders</span>
+        <button type="button" class="btn" id="btnResetFilters">Reset</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Key performance indicators">
+      <article class="kpi-card">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" id="kpiRevenue">$0.00</div>
+        <div class="kpi-sub" id="kpiDateSpan">All months</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Gross Profit</div>
+        <div class="kpi-value pos" id="kpiProfit">$0.00</div>
+        <div class="kpi-sub" id="kpiProfitNote">Net after cost</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Gross Margin</div>
+        <div class="kpi-value" id="kpiMargin">0.0%</div>
+        <div class="kpi-sub">Profit / Revenue</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-value" id="kpiOrders">0</div>
+        <div class="kpi-sub">Filtered rows</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-value" id="kpiAov">$0.00</div>
+        <div class="kpi-sub">Revenue / Order</div>
+      </article>
+      <article class="kpi-card">
+        <div class="kpi-label">Latest MoM</div>
+        <div class="kpi-value" id="kpiMom">n/a</div>
+        <div class="kpi-sub" id="kpiMomSub">Month over month</div>
+      </article>
+    </section>
+
+    <section class="charts-grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>Monthly Revenue &amp; Profit</h2>
+          <span class="card-note">Blue: Revenue · Green: Profit</span>
+        </div>
+        <div class="svg-wrap" id="chartMonthly"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Pareto 80/20 Concentration</h2>
+          <span class="card-note" id="paretoNote">Top products</span>
+        </div>
+        <div class="svg-wrap" id="chartPareto"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Revenue &amp; Margin by Category</h2>
+          <span class="card-note">Sorted by revenue</span>
+        </div>
+        <div class="bar-list" id="chartCategory"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Region &amp; Discount Margin Impact</h2>
+          <span class="card-note">Live filtered slice</span>
+        </div>
+        <div id="tableRegionDiscount"></div>
+      </article>
+    </section>
+
+    <footer class="audit-bar" id="auditBar"></footer>
+  </div>
+
+  <div class="tooltip" id="tooltip"></div>
+
+  <script id="retail-kpi-data" type="application/json">__DATA_JSON__</script>
+  <script>
+    (function () {
+      const payload = JSON.parse(document.getElementById("retail-kpi-data").textContent);
+      let state = {
+        meta: payload.meta,
+        audit: payload.audit,
+        rows: payload.rows // [month, category, product, region, payment, revenue, profit, discount]
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (v) => String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const fmtMoney = (n) => {
+        if (n === null || n === undefined || Number.isNaN(n)) return "n/a";
+        const cur = state.meta.currency || "$";
+        const sign = n < 0 ? "-" : "";
+        return sign + cur + Math.abs(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      };
+
+      function showTip(evt, text) {
+        const tip = $("tooltip");
+        tip.textContent = text;
+        tip.style.left = (evt.clientX + 12) + "px";
+        tip.style.top = (evt.clientY - 28) + "px";
+        tip.style.opacity = "1";
+      }
+      function hideTip() { $("tooltip").style.opacity = "0"; }
+
+      function populateFilters() {
+        const months = [...new Set(state.rows.map((r) => r[0]))].sort();
+        const cats = [...new Set(state.rows.map((r) => r[1]))].sort();
+        const regs = [...new Set(state.rows.map((r) => r[3]))].sort();
+        const pays = [...new Set(state.rows.map((r) => r[4]))].sort();
+
+        const fill = (el, items, allLabel) => {
+          el.innerHTML = (allLabel ? `<option value="ALL">${esc(allLabel)}</option>` : "") +
+            items.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+        };
+        fill($("filterStart"), months, "");
+        fill($("filterEnd"), months, "");
+        if (months.length) {
+          $("filterStart").value = months[0];
+          $("filterEnd").value = months[months.length - 1];
+        }
+        fill($("filterCategory"), cats, "All Categories");
+        fill($("filterRegion"), regs, "All Regions");
+        fill($("filterPayment"), pays, "All Methods");
+      }
+
+      function getFilteredRows() {
+        const s = $("filterStart").value;
+        const e = $("filterEnd").value;
+        const c = $("filterCategory").value;
+        const r = $("filterRegion").value;
+        const p = $("filterPayment").value;
+        return state.rows.filter((row) =>
+          (!s || row[0] >= s) &&
+          (!e || row[0] <= e) &&
+          (c === "ALL" || row[1] === c) &&
+          (r === "ALL" || row[3] === r) &&
+          (p === "ALL" || row[4] === p)
+        );
+      }
+
+      function renderMonthlySvg(monthly) {
+        const host = $("chartMonthly");
+        if (!monthly.length) { host.innerHTML = "<p class='card-note'>No data in range.</p>"; return; }
+        const W = 600, H = 220, pad = { t: 18, r: 16, b: 30, l: 54 };
+        const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        const maxVal = Math.max(...monthly.map((m) => m.rev), 1);
+        const x = (i) => pad.l + (monthly.length === 1 ? pw / 2 : (i / (monthly.length - 1)) * pw);
+        const y = (v) => pad.t + ph - (v / maxVal) * ph;
+
+        const revPts = monthly.map((m, i) => `${x(i).toFixed(1)},${y(m.rev).toFixed(1)}`).join(" ");
+        const profPts = monthly.map((m, i) => `${x(i).toFixed(1)},${y(Math.max(0, m.prof)).toFixed(1)}`).join(" ");
+        const areaPts = `${x(0).toFixed(1)},${(pad.t + ph).toFixed(1)} ${revPts} ${x(monthly.length - 1).toFixed(1)},${(pad.t + ph).toFixed(1)}`;
+
+        const gridLines = [0, 0.5, 1].map((t) => {
+          const gy = pad.t + ph - t * ph;
+          const lbl = (maxVal * t) >= 1000 ? ((maxVal * t) / 1000).toFixed(1) + "k" : (maxVal * t).toFixed(0);
+          return `<line x1="${pad.l}" y1="${gy}" x2="${W - pad.r}" y2="${gy}" stroke="var(--border)" stroke-dasharray="3,3"/>` +
+                 `<text x="${pad.l - 6}" y="${gy + 4}" text-anchor="end" fill="var(--muted)" font-size="10">${esc(lbl)}</text>`;
+        }).join("");
+
+        const xLabels = monthly.map((m, i) => {
+          if (monthly.length > 8 && i % 2 !== 0 && i !== monthly.length - 1) return "";
+          return `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10">${esc(m.month.slice(2))}</text>`;
+        }).join("");
+
+        const dots = monthly.map((m, i) =>
+          `<circle cx="${x(i)}" cy="${y(m.rev)}" r="4" fill="var(--accent)" data-tip="${esc(m.month + ': ' + fmtMoney(m.rev) + ' (' + m.orders + ' orders)')}"/>`
+        ).join("");
+
+        host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly revenue and profit chart">
+          ${gridLines}
+          <polygon points="${areaPts}" fill="var(--accent-soft)"/>
+          <polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="${revPts}"/>
+          ${state.audit.has_profit ? `<polyline fill="none" stroke="var(--green)" stroke-width="2" points="${profPts}"/>` : ""}
+          ${dots}
+          ${xLabels}
+        </svg>`;
+        host.querySelectorAll("[data-tip]").forEach((el) => {
+          el.addEventListener("mousemove", (e) => showTip(e, el.dataset.tip));
+          el.addEventListener("mouseleave", hideTip);
+        });
+      }
+
+      function renderParetoSvg(rows) {
+        const host = $("chartPareto");
+        const map = new Map();
+        for (const r of rows) {
+          const cur = map.get(r[2]) || { prod: r[2], rev: 0 };
+          cur.rev += r[5];
+          map.set(r[2], cur);
+        }
+        const sorted = [...map.values()].sort((a, b) => b.rev - a.rev);
+        const total = sorted.reduce((s, x) => s + x.rev, 0);
+        if (!sorted.length || total <= 0) {
+          $("paretoNote").textContent = "No product data";
+          host.innerHTML = "<p class='card-note'>No data in range.</p>";
+          return;
+        }
+        let cum = 0, skus80 = 0;
+        const enriched = sorted.map((it, idx) => {
+          cum += (it.rev / total) * 100;
+          if (cum < 80) skus80 = idx + 1;
+          return { ...it, cum: Math.min(100, cum) };
+        });
+        skus80 = Math.min(sorted.length, skus80 + 1);
+        $("paretoNote").textContent = `${skus80} of ${sorted.length} SKUs drive 80% of revenue`;
+
+        const top = enriched.slice(0, 8);
+        const W = 600, H = 220, pad = { t: 18, r: 38, b: 36, l: 48 };
+        const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+        const maxRev = Math.max(...top.map((t) => t.rev), 1);
+        const bw = pw / top.length;
+
+        const bars = top.map((it, i) => {
+          const bh = (it.rev / maxRev) * ph;
+          const bx = pad.l + i * bw + bw * 0.16;
+          const by = pad.t + ph - bh;
+          const lbl = it.prod.length > 9 ? it.prod.slice(0, 8) + "…" : it.prod;
+          return `<rect x="${bx}" y="${by}" width="${bw * 0.68}" height="${bh}" rx="3" fill="var(--accent)" data-tip="${esc(it.prod + ': ' + fmtMoney(it.rev) + ' (Cum ' + it.cum.toFixed(1) + '%)')}"/>` +
+                 `<text x="${pad.l + i * bw + bw / 2}" y="${H - 10}" text-anchor="middle" fill="var(--muted)" font-size="9.5">${esc(lbl)}</text>`;
+        }).join("");
+
+        const cumPts = top.map((it, i) => `${(pad.l + i * bw + bw / 2).toFixed(1)},${(pad.t + ph - (it.cum / 100) * ph).toFixed(1)}`).join(" ");
+        const y80 = pad.t + ph - 0.8 * ph;
+
+        host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Pareto 80/20 chart">
+          <line x1="${pad.l}" y1="${y80}" x2="${W - pad.r}" y2="${y80}" stroke="var(--amber)" stroke-dasharray="4,4"/>
+          <text x="${W - pad.r + 4}" y="${y80 + 3}" fill="var(--amber)" font-size="10">80%</text>
+          ${bars}
+          <polyline fill="none" stroke="var(--amber)" stroke-width="2.2" points="${cumPts}"/>
+        </svg>`;
+        host.querySelectorAll("[data-tip]").forEach((el) => {
+          el.addEventListener("mousemove", (e) => showTip(e, el.dataset.tip));
+          el.addEventListener("mouseleave", hideTip);
+        });
+      }
+
+      function renderCategoryBars(rows) {
+        const host = $("chartCategory");
+        const map = new Map();
+        for (const r of rows) {
+          const cur = map.get(r[1]) || { label: r[1], rev: 0, prof: 0 };
+          cur.rev += r[5]; cur.prof += r[6];
+          map.set(r[1], cur);
+        }
+        const sorted = [...map.values()].sort((a, b) => b.rev - a.rev).slice(0, 6);
+        const maxRev = Math.max(...sorted.map((s) => s.rev), 1);
+        host.innerHTML = sorted.map((c) => {
+          const pct = Math.max(2, (c.rev / maxRev) * 100);
+          const margin = state.audit.has_profit && c.rev > 0 ? ` · ${((c.prof / c.rev) * 100).toFixed(1)}% margin` : "";
+          return `<div>
+            <div class="bar-row-head"><strong>${esc(c.label)}</strong><span>${esc(fmtMoney(c.rev) + margin)}</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct.toFixed(1)}%"></div></div>
+          </div>`;
+        }).join("") || "<p class='card-note'>No data in range.</p>";
+      }
+
+      function renderRegionAndDiscount(rows) {
+        const regMap = new Map();
+        for (const r of rows) {
+          const cur = regMap.get(r[3]) || { label: r[3], orders: 0, rev: 0, prof: 0 };
+          cur.orders += 1; cur.rev += r[5]; cur.prof += r[6];
+          regMap.set(r[3], cur);
+        }
+        const regs = [...regMap.values()].sort((a, b) => b.rev - a.rev).slice(0, 5);
+        $("tableRegionDiscount").innerHTML = `<table>
+          <thead><tr><th>Region</th><th class="num">Orders</th><th class="num">Revenue</th><th class="num">Margin</th></tr></thead>
+          <tbody>${regs.map((g) => {
+            const m = state.audit.has_profit && g.rev > 0 ? ((g.prof / g.rev) * 100).toFixed(1) + "%" : "n/a";
+            return `<tr><td>${esc(g.label)}</td><td class="num">${g.orders}</td><td class="num">${esc(fmtMoney(g.rev))}</td><td class="num">${esc(m)}</td></tr>`;
+          }).join("")}</tbody>
+        </table>`;
+      }
+
+      function render() {
+        const rows = getFilteredRows();
+        $("filterCount").textContent = `${rows.length.toLocaleString()} orders`;
+
+        const totalRev = rows.reduce((s, r) => s + r[5], 0);
+        const totalProf = rows.reduce((s, r) => s + r[6], 0);
+        const hasProf = state.audit.has_profit;
+        const margin = hasProf && totalRev > 0 ? (totalProf / totalRev) * 100 : null;
+        const aov = rows.length ? totalRev / rows.length : 0;
+
+        const mMap = new Map();
+        for (const r of rows) {
+          const cur = mMap.get(r[0]) || { month: r[0], rev: 0, prof: 0, orders: 0 };
+          cur.rev += r[5]; cur.prof += r[6]; cur.orders += 1;
+          mMap.set(r[0], cur);
+        }
+        const monthly = [...mMap.values()].sort((a, b) => a.month.localeCompare(b.month));
+        let mom = null, momSub = "Need 2+ months";
+        if (monthly.length >= 2 && monthly[monthly.length - 2].rev > 0) {
+          const prev = monthly[monthly.length - 2];
+          const curr = monthly[monthly.length - 1];
+          mom = ((curr.rev - prev.rev) / prev.rev) * 100;
+          momSub = `${prev.month} -> ${curr.month}`;
+        }
+
+        $("kpiRevenue").textContent = fmtMoney(totalRev);
+        $("kpiProfit").textContent = hasProf ? fmtMoney(totalProf) : "n/a";
+        $("kpiMargin").textContent = margin !== null ? margin.toFixed(1) + "%" : "n/a";
+        $("kpiOrders").textContent = rows.length.toLocaleString();
+        $("kpiAov").textContent = fmtMoney(aov);
+        const momEl = $("kpiMom");
+        momEl.textContent = mom !== null ? `${mom >= 0 ? "+" : ""}${mom.toFixed(1)}%` : "n/a";
+        momEl.className = "kpi-value " + (mom === null ? "" : mom >= 0 ? "pos" : "neg");
+        $("kpiMomSub").textContent = momSub;
+        $("kpiDateSpan").textContent = monthly.length ? `${monthly[0].month} to ${monthly[monthly.length - 1].month}` : "No data";
+
+        renderMonthlySvg(monthly);
+        renderParetoSvg(rows);
+        renderCategoryBars(rows);
+        renderRegionAndDiscount(rows);
+
+        const badge = $("datasetBadge");
+        badge.textContent = state.meta.is_synthetic ? "SYNTHETIC DEMO" : "CUSTOM DATASET";
+        badge.className = "badge " + (state.meta.is_synthetic ? "badge-synth" : "badge-custom");
+        $("pageTitle").textContent = state.meta.title || "Retail KPI Dashboard";
+        $("auditBar").innerHTML = `
+          <span>Valid rows: <strong>${state.audit.valid_rows.toLocaleString()}</strong> / ${state.audit.raw_rows.toLocaleString()}</span>
+          <span>Duplicates: <strong>${state.audit.duplicate_rows}</strong></span>
+          <span>Negative-margin orders: <strong>${state.audit.negative_margin_rows}</strong></span>
+          <span>Mapped columns: <strong>${esc(Object.keys(state.audit.detected_mapping || {}).join(", "))}</strong></span>
+        `;
+      }
+
+      // Minimal RFC-4180 CSV parser for client-side local CSV upload
+      function parseCsv(text) {
+        const rows = [];
+        let row = [], cell = "", inQ = false;
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i], nx = text[i + 1];
+          if (inQ) {
+            if (ch === '"' && nx === '"') { cell += '"'; i++; }
+            else if (ch === '"') inQ = false;
+            else cell += ch;
+          } else {
+            if (ch === '"') inQ = true;
+            else if (ch === ",") { row.push(cell); cell = ""; }
+            else if (ch === "\r" && nx === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; i++; }
+            else if (ch === "\n" || ch === "\r") { row.push(cell); rows.push(row); row = []; cell = ""; }
+            else cell += ch;
+          }
+        }
+        if (cell.length || row.length) { row.push(cell); rows.push(row); }
+        return rows.filter((r) => r.some((c) => c.trim() !== ""));
+      }
+
+      function parseNum(s) {
+        const cleaned = String(s ?? "").replace(/[^\d.,\-]/g, "");
+        if (!cleaned) return NaN;
+        return parseFloat(cleaned.includes(",") && !cleaned.includes(".") ? cleaned.replace(",", ".") : cleaned.replace(/,/g, ""));
+      }
+
+      $("csvUploadInput").addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const text = await file.text();
+        const matrix = parseCsv(text);
+        if (matrix.length < 2) return;
+        const norm = (h) => h.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase().replace(/[\s\-]+/g, "_");
+        const headers = matrix[0].map(norm);
+        const findCol = (aliases) => aliases.map((a) => headers.indexOf(a)).find((idx) => idx >= 0) ?? -1;
+
+        const iDate = findCol(["date", "fecha", "order_date", "created_at"]);
+        const iRev = findCol(["revenue", "venta_total", "total", "sales", "amount", "monto"]);
+        if (iDate < 0 || iRev < 0) { alert("CSV must include date/fecha and revenue/venta_total columns."); return; }
+        const iCost = findCol(["cost", "costo_total", "costo", "cogs"]);
+        const iProf = findCol(["profit", "beneficio", "ganancia"]);
+        const iCat = findCol(["category", "categoria", "cat"]);
+        const iProd = findCol(["product", "producto", "item", "sku"]);
+        const iReg = findCol(["region", "country", "pais", "zona"]);
+        const iPay = findCol(["payment_method", "metodo_pago", "payment"]);
+
+        const parsedRows = [];
+        let negMargins = 0;
+        const hasProf = iProf >= 0 || iCost >= 0;
+        for (let r = 1; r < matrix.length; r++) {
+          const line = matrix[r];
+          const d = new Date(line[iDate]);
+          const rev = parseNum(line[iRev]);
+          if (Number.isNaN(d.getTime()) || Number.isNaN(rev)) continue;
+          const month = d.toISOString().slice(0, 7);
+          const prof = iProf >= 0 ? (parseNum(line[iProf]) || 0) : (iCost >= 0 ? rev - (parseNum(line[iCost]) || 0) : 0);
+          if (hasProf && prof < 0) negMargins++;
+          parsedRows.push([
+            month,
+            (iCat >= 0 && line[iCat]?.trim()) || "General",
+            (iProd >= 0 && line[iProd]?.trim()) || "Unspecified",
+            (iReg >= 0 && line[iReg]?.trim()) || "All Regions",
+            (iPay >= 0 && line[iPay]?.trim()) || "Other",
+            Math.round(rev * 100) / 100,
+            Math.round(prof * 100) / 100,
+            0
+          ]);
+        }
+
+        state = {
+          meta: { title: file.name.replace(/\.csv$/i, ""), currency: "$", is_synthetic: false },
+          audit: {
+            raw_rows: matrix.length - 1,
+            valid_rows: parsedRows.length,
+            duplicate_rows: 0,
+            negative_margin_rows: negMargins,
+            has_profit: hasProf,
+            detected_mapping: { date: matrix[0][iDate], revenue: matrix[0][iRev] }
+          },
+          rows: parsedRows
+        };
+        populateFilters();
+        render();
+        e.target.value = "";
+      });
+
+      ["filterStart", "filterEnd", "filterCategory", "filterRegion", "filterPayment"].forEach((id) => {
+        $(id).addEventListener("change", render);
+      });
+      $("btnResetFilters").addEventListener("click", () => { populateFilters(); render(); });
+      $("btnTheme").addEventListener("click", () => {
+        const html = document.documentElement;
+        const next = html.dataset.theme === "dark" ? "light" : "dark";
+        html.dataset.theme = next;
+        $("btnTheme").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      });
+      $("btnPrint").addEventListener("click", () => window.print());
+      $("btnExportCsv").addEventListener("click", () => {
+        const rows = getFilteredRows();
+        const csvCell = (v) => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+        const lines = ["month,category,product,region,payment,revenue,profit,discount"];
+        for (const r of rows) lines.push(r.map(csvCell).join(","));
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "retail-kpi-filtered.csv";
+        a.click();
+      });
+
+      populateFilters();
+      render();
+    })();
+  </script>
+</body>
+</html>

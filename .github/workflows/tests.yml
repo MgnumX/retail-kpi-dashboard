@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  pytest:
+  test-and-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -18,6 +18,8 @@ jobs:
           python-version: "3.11"
           cache: "pip"
       - run: |
-          pip install -r requirements.txt
-          pip install pytest
+          pip install .
+          pip install pytest playwright
+          python -m playwright install --with-deps chromium
       - run: python -m pytest -v
+      - run: python tests/verify_browser.py

@@ -49,5 +49,5 @@ def test_crear_dashboard_generates_html(tmp_path, monkeypatch):
     html_path = tmp_path / "dashboard.html"
     assert html_path.exists()
     content = html_path.read_text(encoding="utf-8")
-    assert "Dashboard Analytics" in content
+    assert "Retail KPI Dashboard" in content
     assert "50" in content
